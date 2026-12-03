@@ -3,10 +3,6 @@ import Link from "next/link";
 export default function Nav({ logoName }) {
   return (
     <header className="sticky top-0 z-50 bg-neutral-950/80 backdrop-blur-md border-b border-border/80">
-      {/* 
-        Change px-3 back to px-4 (or whatever padding your hero section uses) 
-        so the left and right edges align perfectly with the page content below.
-      */}
       <div className="mx-auto flex max-w-3xl items-center justify-between px-4 sm:px-6 py-5">
         
         <Link
