@@ -10,19 +10,29 @@ const syncopate = Syncopate({
 });
 
 export async function generateMetadata() {
+  const metadataBase = new URL("https://www.madukarichard.me");
+  const fallbackDescription = "My personal portfolio";
+
   try {
     const profile = await getProfile();
+    const description = profile.seoDescription || profile.bio || fallbackDescription;
+
     return {
+      metadataBase,
       title: profile.seoTitle || `${profile.name} — ${profile.role}`,
-      description: profile.seoDescription || profile.bio,
+      description,
       openGraph: {
         title: profile.seoTitle || profile.name,
-        description: profile.seoDescription || profile.bio,
-        images: profile.ogImage ? [profile.ogImage] : [],
+        description,
+        ...(profile.ogImage ? { images: [profile.ogImage] } : {}),
       },
     };
   } catch {
-    return { title: "Portfolio" };
+    return {
+      metadataBase,
+      title: "Maduka Richard — Portfolio",
+      description: fallbackDescription,
+    };
   }
 }
 
