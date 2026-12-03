@@ -15,7 +15,11 @@ export async function generateMetadata() {
 
   try {
     const profile = await getProfile();
-    const description = profile.seoDescription || profile.bio || fallbackDescription;
+    const rawDescription = profile.seoDescription || profile.bio || fallbackDescription;
+    const description = rawDescription
+      .replace(/<[^>]*>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
 
     return {
       metadataBase,
@@ -35,7 +39,6 @@ export async function generateMetadata() {
     };
   }
 }
-
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={syncopate.variable}>
